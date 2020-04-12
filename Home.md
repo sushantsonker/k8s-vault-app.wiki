@@ -45,6 +45,28 @@
 
 `kubectl -n vault exec vault-0 -- vault operator unseal $VAULT_UNSEAL_KEY`
 
+## Set a secret in vault
+* Retrieve the root token from cluster-keys.json
+
+`cat cluster-keys.json | jq -r ".root_token"`
+
+* Exec into the vault-0 pod
+
+`kubectl -n vault exec -it vault-0 -- /bin/sh`
+
+`vault login <root token>`
+
+* Enable kv-v2 secrets at the path secret
+
+`vault secrets enable -path=secret kv-v2`
+
+* Create a secret at the path secret/webapp/config
+
+`vault kv put secret/webapp/config username="static-user" password="static-password"`
+
+* Verify secret is available to secret/webapp/config
+
+`vault kv get secret/webapp/config`
 
 
 
