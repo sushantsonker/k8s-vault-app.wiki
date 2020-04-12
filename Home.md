@@ -87,8 +87,8 @@ EOF`
 
 * Create a role that binds the policy to the serviceaccount
 
-`vault write auth/kubernetes/role/webapp bound_service_account_names=vault bound_service_account_namespaces=default policies=webapp ttl=24h`
+`vault write auth/kubernetes/role/webapp bound_service_account_names=vault bound_service_account_namespaces=vault policies=webapp ttl=24h`
 
-
+Ref: https://learn.hashicorp.com/vault/getting-started-k8s/minikube
 
 
